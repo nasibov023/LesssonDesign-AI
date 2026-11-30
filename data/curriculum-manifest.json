@@ -4005,6 +4005,31 @@
       },
       "standardCount": 9,
       "aliasCount": 0
+    },
+    {
+      "id": "ca-on-en-core-mathematics-mdm4u",
+      "label": "Ontario Mathematics Grade 12 Mathematics of Data Management MDM4U curriculum pieces",
+      "path": "data/curriculum-shards/ca-on-en-core-mathematics-mdm4u.json",
+      "filters": {
+        "country": "CA",
+        "jurisdictionIds": [
+          "ca-on"
+        ],
+        "programIds": [
+          "en-core"
+        ],
+        "frameworkIds": [
+          "ca-on-curriculum"
+        ],
+        "subjectIds": [
+          "mathematics"
+        ],
+        "gradeLevels": [
+          "12"
+        ]
+      },
+      "standardCount": 11,
+      "aliasCount": 0
     }
   ]
 }
