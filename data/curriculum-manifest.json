@@ -3730,6 +3730,31 @@
       },
       "standardCount": 14,
       "aliasCount": 0
+    },
+    {
+      "id": "ca-on-en-core-science-snc2p",
+      "label": "Ontario Science Grade 10 SNC2P curriculum pieces",
+      "path": "data/curriculum-shards/ca-on-en-core-science-snc2p.json",
+      "filters": {
+        "country": "CA",
+        "jurisdictionIds": [
+          "ca-on"
+        ],
+        "programIds": [
+          "en-core"
+        ],
+        "frameworkIds": [
+          "ca-on-curriculum"
+        ],
+        "subjectIds": [
+          "science"
+        ],
+        "gradeLevels": [
+          "10"
+        ]
+      },
+      "standardCount": 14,
+      "aliasCount": 0
     }
   ]
 }
