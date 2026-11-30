@@ -3930,6 +3930,31 @@
       },
       "standardCount": 10,
       "aliasCount": 0
+    },
+    {
+      "id": "ca-on-en-core-mathematics-mel3e",
+      "label": "Ontario Mathematics Grade 11 Mathematics for Work and Everyday Life MEL3E curriculum pieces",
+      "path": "data/curriculum-shards/ca-on-en-core-mathematics-mel3e.json",
+      "filters": {
+        "country": "CA",
+        "jurisdictionIds": [
+          "ca-on"
+        ],
+        "programIds": [
+          "en-core"
+        ],
+        "frameworkIds": [
+          "ca-on-curriculum"
+        ],
+        "subjectIds": [
+          "mathematics"
+        ],
+        "gradeLevels": [
+          "11"
+        ]
+      },
+      "standardCount": 9,
+      "aliasCount": 0
     }
   ]
 }
