@@ -3830,6 +3830,31 @@
       },
       "standardCount": 14,
       "aliasCount": 0
+    },
+    {
+      "id": "ca-on-en-core-health-physical-education-ppl2o",
+      "label": "Ontario Healthy Active Living Education Grade 10 PPL2O curriculum pieces",
+      "path": "data/curriculum-shards/ca-on-en-core-health-physical-education-ppl2o.json",
+      "filters": {
+        "country": "CA",
+        "jurisdictionIds": [
+          "ca-on"
+        ],
+        "programIds": [
+          "en-core"
+        ],
+        "frameworkIds": [
+          "ca-on-curriculum"
+        ],
+        "subjectIds": [
+          "health-physical-education"
+        ],
+        "gradeLevels": [
+          "10"
+        ]
+      },
+      "standardCount": 9,
+      "aliasCount": 0
     }
   ]
 }
