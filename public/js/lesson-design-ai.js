@@ -1194,7 +1194,7 @@
 			return /^science/i.test(String(item && item.subject || '')) || isLanguageArtsItem(item) || isCtsKnowledgeEmployabilityItem(item) || isSocialStudiesItem(item) || isEnvironmentalOutdoorItem(item) || isHealthItem(item) || (isFineArtsItem(item) && !isDramaItem(item) && !isMusicItem(item));
 		}
 
-		
+
 function formatCurriculumCount(count, selectedCount) {
     var tracks = getCurriculumTracks(state.curriculum);
     var isOntario = tracks.some(function (track) {
@@ -2619,6 +2619,8 @@ function updateCurriculumSourceLink(root, curriculum) {
 	function populateSelects(root, state) {
     var trackSelect = root.querySelector('[data-bind="curriculum.track"]');
     var gradeSelect = root.querySelector('[data-bind="curriculum.grade"]');
+	var courseSelect = root.querySelector('[data-bind="curriculum.course"]');
+    var courseField = root.querySelector('[data-ontario-secondary-course-field]');
     var provinceSelect = root.querySelector('[data-bind="curriculum.jurisdiction"]');
     var current = (state && state.curriculum) || {};
 
@@ -2688,7 +2690,56 @@ if (gradeSelect) {
 
            gradeSelect.value = current.grade || '';
     }
+    // Ontario secondary course selection (Grades 9-12).
+    if (courseSelect && courseField) {
+        var isOntarioSecondary =
+            current.jurisdiction === 'ca-on' &&
+            ['9', '10', '11', '12'].includes(String(current.grade));
 
+        var selectedTrack = getCurriculumTrackById(current.track);
+        var selectedSubject = selectedTrack
+            ? selectedTrack.subject
+            : '';
+
+        var courses = [];
+
+        if (isOntarioSecondary && selectedSubject) {
+            (curriculumManifestData.shards || []).forEach(function (shard) {
+                var filters = shard.filters || {};
+                var code = String(shard.id || '').split('-').pop().toUpperCase();
+
+                if (
+                    filters.country === 'CA' &&
+                    (filters.jurisdictionIds || []).includes('ca-on') &&
+                    (filters.gradeLevels || []).includes(String(current.grade)) &&
+                    (filters.subjectIds || []).includes(selectedSubject) &&
+                    /^[A-Z]{3}[1-4][A-Z]$/.test(code)
+                ) {
+                    courses.push({
+                        id: code,
+                        label: shard.label || code
+                    });
+                }
+            });
+        }
+
+        courses.sort(function (a, b) {
+            return a.id.localeCompare(b.id);
+        });
+
+        courseField.hidden = !isOntarioSecondary || courses.length === 0;
+        courseSelect.disabled = courseField.hidden;
+
+        setSelectOptions(courseSelect, courses, 'Choose A Course');
+
+        if (!courses.some(function (course) {
+            return course.id === current.course;
+        })) {
+            current.course = '';
+        }
+
+        courseSelect.value = current.course || '';
+    }
     updateCurriculumSourceLink(root, current);
 }
 
@@ -2952,11 +3003,26 @@ if (bindPath === 'curriculum.track') {
     applyCurriculumTrackToState(state.curriculum);
 }
 
+
 if ([
     'curriculum.jurisdiction',
     'curriculum.track',
-    'curriculum.grade'
+    'curriculum.grade',
+    'curriculum.course'
 ].indexOf(bindPath) > -1) {
+
+    // Reset course when province, subject, or grade changes.
+    if ([
+        'curriculum.jurisdiction',
+        'curriculum.track',
+        'curriculum.grade'
+    ].indexOf(bindPath) > -1) {
+        state.curriculum.course = '';
+    }
+
+    // Clear previously selected curriculum expectations.
+    state.selectedStandards = [];
+
     populateSelects(root, state);
     applyStateToForm(root, state);
 }
@@ -3215,6 +3281,10 @@ if ([
 		normalizeCurriculumSelectorDefaults(output.curriculum);
 		output.curriculum.country = output.curriculum.country || ALBERTA_COUNTRY_ID;
 		output.curriculum.track = output.curriculum.track || '';
+		output.curriculum.course =
+    typeof output.curriculum.course === 'string'
+        ? output.curriculum.course
+        : '';
 		output.curriculum.tracks = getCurriculumTrackIds(output.curriculum);
 		output.curriculum.jurisdiction =
     output.curriculum.jurisdiction === 'ca-on' ? 'ca-on' : 'ca-ab';
@@ -3233,10 +3303,35 @@ output.curriculum.framework =
 		if (output.curriculum.track) {
 			applyCurriculumTrackToState(output.curriculum);
 		}
-		output.selectedStandards = expandStandardIds(uniqueArray(Array.isArray(output.selectedStandards) ? output.selectedStandards : [])).filter(function (id) {
-			var standard = getStandardById(id);
-			return (standard !== null && standardMatchesCurriculum(standard, output.curriculum)) || (!!curriculumManifestData.shards && standard === null);
-		});
+
+output.selectedStandards = expandStandardIds(
+    uniqueArray(
+        Array.isArray(output.selectedStandards)
+            ? output.selectedStandards
+            : []
+    )
+).filter(function (id) {
+    var standard = getStandardById(id);
+
+    if (standard === null) {
+        return !!curriculumManifestData.shards;
+    }
+
+    if (!standardMatchesCurriculum(standard, output.curriculum)) {
+        return false;
+    }
+
+    if (
+        output.curriculum.jurisdiction === 'ca-on' &&
+        ['9', '10', '11', '12'].indexOf(String(output.curriculum.grade)) !== -1
+    ) {
+        return !!output.curriculum.course &&
+            String(standard.courseCode || '').toUpperCase() ===
+            String(output.curriculum.course).toUpperCase();
+    }
+
+    return true;
+});
 		output.selectedResources = uniqueArray(Array.isArray(output.selectedResources) ? output.selectedResources : []).filter(function (id) {
 			return (!resourcesLoaded && !!(appData.dataUrls || {}).resources) || getResourceById(id) !== null;
 		});
@@ -4389,8 +4484,21 @@ output.curriculum.framework =
 			return matchingStandardsCache[cacheKey];
 		}
 		var standards = (curriculumStandardsData.standards || []).filter(function (item) {
-			return standardMatchesCurriculum(item, browseCurriculum);
-		});
+    if (!standardMatchesCurriculum(item, browseCurriculum)) {
+        return false;
+    }
+
+    if (
+        browseCurriculum.jurisdiction === 'ca-on' &&
+        ['9', '10', '11', '12'].indexOf(String(browseCurriculum.grade)) !== -1
+    ) {
+        return !!browseCurriculum.course &&
+            String(item.courseCode || '').toUpperCase() ===
+            String(browseCurriculum.course).toUpperCase();
+    }
+
+    return true;
+});
 		standards = sortCurriculumStandards(standards);
 
 		if (standards.length) {
@@ -4408,9 +4516,10 @@ output.curriculum.framework =
 			return '';
 		}
 		return [
-			getCurriculumTrackIds(curriculum).join(','),
-			curriculum.grade || ''
-		].join('|');
+    getCurriculumTrackIds(curriculum).join(','),
+    curriculum.grade || '',
+    curriculum.course || ''
+].join('|');
 	}
 
 	function sortCurriculumStandards(standards) {
@@ -4949,7 +5058,7 @@ function getCurriculumPieceDisplayTitle(item) {
     if (isCtfItem(item) && outcomeNumber) {
         return 'Learning Outcome ' + outcomeNumber;
     }
-	
+
 if (isSocialStudiesItem(item) && outcomeNumber) {
     return 'Specific Outcome ' + outcomeNumber;
 }
@@ -5225,7 +5334,7 @@ if (isSocialStudiesItem(item) && outcomeNumber) {
 	}
 
 	function getStandardStatusLabel(item) {
-		
+
     if (item && item.jurisdictionId === 'ca-on') {
         return '';
     }
