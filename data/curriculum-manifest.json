@@ -3780,6 +3780,31 @@
       },
       "standardCount": 15,
       "aliasCount": 0
+    },
+    {
+      "id": "ca-on-en-core-english-eng2p",
+      "label": "Ontario English Grade 10 ENG2P curriculum pieces",
+      "path": "data/curriculum-shards/ca-on-en-core-english-eng2p.json",
+      "filters": {
+        "country": "CA",
+        "jurisdictionIds": [
+          "ca-on"
+        ],
+        "programIds": [
+          "en-core"
+        ],
+        "frameworkIds": [
+          "ca-on-curriculum"
+        ],
+        "subjectIds": [
+          "english"
+        ],
+        "gradeLevels": [
+          "10"
+        ]
+      },
+      "standardCount": 15,
+      "aliasCount": 0
     }
   ]
 }
