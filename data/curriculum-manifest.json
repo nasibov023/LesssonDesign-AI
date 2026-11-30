@@ -3680,6 +3680,31 @@
       },
       "standardCount": 10,
       "aliasCount": 0
+    },
+    {
+      "id": "ca-on-en-core-mathematics-mfm2p",
+      "label": "Ontario Grade 10 Foundations of Mathematics MFM2P overall expectations",
+      "path": "data/curriculum-shards/ca-on-en-core-mathematics-mfm2p.json",
+      "filters": {
+        "country": "CA",
+        "jurisdictionIds": [
+          "ca-on"
+        ],
+        "programIds": [
+          "en-core"
+        ],
+        "frameworkIds": [
+          "ca-on-curriculum"
+        ],
+        "subjectIds": [
+          "mathematics"
+        ],
+        "gradeLevels": [
+          "10"
+        ]
+      },
+      "standardCount": 9,
+      "aliasCount": 0
     }
   ]
 }
