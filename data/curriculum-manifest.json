@@ -4055,6 +4055,31 @@
       },
       "standardCount": 11,
       "aliasCount": 0
+    },
+    {
+      "id": "ca-on-en-core-mathematics-map4c",
+      "label": "Ontario Mathematics Grade 12 Foundations for College Mathematics MAP4C curriculum pieces",
+      "path": "data/curriculum-shards/ca-on-en-core-mathematics-map4c.json",
+      "filters": {
+        "country": "CA",
+        "jurisdictionIds": [
+          "ca-on"
+        ],
+        "programIds": [
+          "en-core"
+        ],
+        "frameworkIds": [
+          "ca-on-curriculum"
+        ],
+        "subjectIds": [
+          "mathematics"
+        ],
+        "gradeLevels": [
+          "12"
+        ]
+      },
+      "standardCount": 11,
+      "aliasCount": 0
     }
   ]
 }
