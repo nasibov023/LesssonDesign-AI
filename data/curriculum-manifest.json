@@ -3630,6 +3630,31 @@
       },
       "standardCount": 9,
       "aliasCount": 0
+    },
+    {
+      "id": "ca-on-en-core-history-chc2d",
+      "label": "Ontario Canadian History since World War I Grade 10 CHC2D curriculum pieces",
+      "path": "data/curriculum-shards/ca-on-en-core-history-chc2d.json",
+      "filters": {
+        "country": "CA",
+        "jurisdictionIds": [
+          "ca-on"
+        ],
+        "programIds": [
+          "en-core"
+        ],
+        "frameworkIds": [
+          "ca-on-curriculum"
+        ],
+        "subjectIds": [
+          "history"
+        ],
+        "gradeLevels": [
+          "10"
+        ]
+      },
+      "standardCount": 14,
+      "aliasCount": 0
     }
   ]
 }
