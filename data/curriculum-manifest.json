@@ -4030,6 +4030,31 @@
       },
       "standardCount": 11,
       "aliasCount": 0
+    },
+    {
+      "id": "ca-on-en-core-mathematics-mct4c",
+      "label": "Ontario Mathematics Grade 12 Mathematics for College Technology MCT4C curriculum pieces",
+      "path": "data/curriculum-shards/ca-on-en-core-mathematics-mct4c.json",
+      "filters": {
+        "country": "CA",
+        "jurisdictionIds": [
+          "ca-on"
+        ],
+        "programIds": [
+          "en-core"
+        ],
+        "frameworkIds": [
+          "ca-on-curriculum"
+        ],
+        "subjectIds": [
+          "mathematics"
+        ],
+        "gradeLevels": [
+          "12"
+        ]
+      },
+      "standardCount": 11,
+      "aliasCount": 0
     }
   ]
 }
